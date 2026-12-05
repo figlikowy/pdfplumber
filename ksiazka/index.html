@@ -66,6 +66,56 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;lett
 .fact{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:15.5px}
 .fact b{font-family:"Baloo 2";font-size:17px;display:block}
 .qa.hl{outline:4px solid #ffb703;outline-offset:3px}
+.qs{grid-auto-flow:dense}
+.qa.open{grid-column:1/-1}
+.play{margin-top:14px;font:800 16px Nunito,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 12px;border:0;border-radius:999px;background:var(--c);color:var(--ci);cursor:pointer;transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.play svg{width:24px;height:24px}
+.viz{margin-top:14px}
+.cv{display:block;width:100%;border-radius:16px;touch-action:manipulation;background:#0d1036}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.sl{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:700;flex:1 1 220px}
+.sl b{color:var(--c)}
+:root[data-theme=dark] .sl b{color:inherit}
+.sl input{width:100%;height:32px;accent-color:var(--c);cursor:pointer}
+.vb{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--c);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none}
+.vb:active{transform:scale(.96)}
+.hint{margin:10px 0 0;font-size:15.5px;color:var(--soft)}
+#stars-total{width:100%;margin:0;font-weight:800;color:var(--soft);font-size:14px}
+.quiz{margin-top:30px;border-radius:28px;border:3px solid var(--qc);background:color-mix(in srgb,var(--qc) 9%,var(--bg));padding:clamp(18px,3vw,32px)}
+.qz-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.owl{width:96px;height:106px;flex:none;transform-origin:50% 100%}
+.owl.happy{animation:hop .7s ease}
+.owl.party{animation:hop .6s ease 3}
+.owl.sad{animation:tilt 1s ease forwards}
+.owl.sad .pu{transform:translateY(4px)}
+@keyframes hop{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+@keyframes tilt{20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}100%{transform:rotate(-6deg)}}
+.qz-say{flex:1 1 260px}
+.qz-say h3{font-size:32px}
+.qz-bubble{display:inline-block;margin:8px 0 0;background:var(--card);border:2px solid var(--qc);border-radius:18px 18px 18px 4px;padding:8px 14px;font-weight:800}
+.qz-stars span,.qz-big span{font-size:30px;color:color-mix(in srgb,var(--soft) 40%,transparent);margin-left:2px}
+.qz-stars span.on,.qz-big span.on{color:#f5b301}
+.qz-big span{font-size:56px;display:inline-block}
+.qz-big span.on{animation:pop .6s ease backwards}
+@keyframes pop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3)}100%{transform:none}}
+.qz-n{margin:18px 0 0;color:var(--soft);font-weight:800}
+.qz-q{font:800 clamp(22px,3vw,28px)/1.2 "Baloo 2",Nunito,sans-serif;margin:6px 0 14px}
+.qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.qz-opts button{font:800 17px Nunito,sans-serif;min-height:56px;padding:10px 16px;border-radius:16px;border:3px solid var(--qc);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.qz-opts button:hover:not(:disabled){background:color-mix(in srgb,var(--qc) 15%,var(--card))}
+.qz-opts button:disabled{cursor:default;opacity:.55}
+.qz-opts button.ok{background:#2f9e44;border-color:#2f9e44;color:#fff;opacity:1;animation:glow 1s ease 2}
+.qz-opts button.bad{background:#e03131;border-color:#e03131;color:#fff;opacity:1;animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(47,158,68,.3)}}
+.qz-fb{margin:14px 0 0;font-size:17px;border-radius:14px;padding:0}
+.qz-fb.good,.qz-fb.fix{padding:12px 16px}
+.qz-fb.good{background:color-mix(in srgb,#2f9e44 14%,var(--card))}
+.qz-fb.fix{background:color-mix(in srgb,#f0a202 18%,var(--card))}
+.qz-next{margin-top:14px;font:800 17px Nunito,sans-serif;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--qc);color:var(--qi);cursor:pointer}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){.owl,.qz-big span,.qz-opts button{animation:none!important}}
 .empty{color:var(--soft);font-size:18px;text-align:center;padding:40px 0;display:none}
 .mine .lines div{border-bottom:2px solid var(--line);height:46px}
 .mine h2{font-size:36px}
@@ -105,6 +155,14 @@ body{font-size:11.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-co
 .fact{font-size:10.5pt;padding:3mm 4mm}
 .fact b{font-size:11.5pt}
 .mine{break-before:page}
+.quiz{break-inside:avoid;margin-top:6mm;padding:5mm 6mm;border-radius:5mm}
+.owl{width:22mm;height:24mm}
+.qz-say h3{font-size:18pt}
+.qz-bubble,.qz-stars,.confetti{display:none!important}
+.qz-print ol{margin:3mm 0 0;padding-left:6mm}
+.qz-print li{margin-bottom:2.5mm}
+.qz-print li div{display:flex;flex-wrap:wrap;gap:1mm 7mm;margin-top:1mm}
+.qz-key{transform:rotate(180deg);text-align:right;font-size:9.5pt;color:#5a5e72;margin:2mm 0 0}
 .qa.hl{outline:0}
 }
 </style>
@@ -114,8 +172,8 @@ body{font-size:11.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-co
   <div class="wrap">
     <div>
       <h1>Wielka księga pytań<span>Dlaczego? Jak? Skąd?</span></h1>
-      <p>Sześćdziesiąt ważnych pytań o kosmos, pogodę, zwierzęta, ludzkie ciało, maszyny i dawne czasy. Odpowiedzi są krótkie i proste, a przy każdej czeka ciekawostka.</p>
-      <div class="stats"><span><b>6</b>rozdziałów</span><span><b>60</b>pytań</span><span><b>60</b>ciekawostek</span></div>
+      <p>Sześćdziesiąt ważnych pytań o kosmos, pogodę, zwierzęta, ludzkie ciało, maszyny i dawne czasy. Odpowiedzi są krótkie i proste, przy każdej czeka ciekawostka, przy wielu animacja do wypróbowania, a na końcu rozdziału quiz z sową Pytalską.</p>
+      <div class="stats"><span><b>6</b>rozdziałów</span><span><b>60</b>pytań</span><span><b>38</b>animacji</span><span><b>6</b>quizów</span></div>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -155,7 +213,7 @@ body{font-size:11.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-co
       <input id="q" type="search" placeholder="Szukaj, np. tęcza, kot, serce" autocomplete="off">
       <button id="rand" class="chip" type="button">Losuj pytanie</button>
     </div>
-    <p id="count"></p>
+    <p id="count"></p><p id="stars-total" class="scr"></p>
   </div>
 </nav>
 
@@ -190,6 +248,7 @@ body{font-size:11.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-co
 </section>
 <footer>Wielka księga pytań. Wersja do czytania na ekranie; ta sama strona drukuje się jako książka A4.</footer>
 
+<script src="viz.js"></script>
 <script>
 {
 const C=[
@@ -285,9 +344,9 @@ C.forEach(c=>c.q.forEach(q=>q.no=++k));
 {let s=7,g=document.getElementById('stars'),h='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<40;i++){h+=`<circle class="tw" style="animation-delay:${(r()*3).toFixed(2)}s" cx="${(r()*400).toFixed(1)}" cy="${(r()*260).toFixed(1)}" r="${(0.8+r()*1.8).toFixed(1)}" opacity="${(.5+r()*.5).toFixed(2)}"/>`}h+=`<use href="#st" x="340" y="200" fill="#ffd84a"/><use href="#st" x="40" y="180" fill="#fff"/>`;g.innerHTML=h}
 document.getElementById('chips').innerHTML=C.map(c=>`<a class="chip" href="#${c.id}" style="background:${c.col};color:${c.ink}">${c.t}</a>`).join('');
 document.getElementById('toc').innerHTML=C.map((c,i)=>`<li><i style="background:${c.col}"></i><a href="#${c.id}">${i+1}. ${c.t}</a><small>pytania ${c.q[0].no}–${c.q[c.q.length-1].no}</small></li>`).join('')+`<li><i style="background:var(--soft)"></i><span style="flex:1">Moje własne pytania</span><small>na końcu</small></li>`;
-document.getElementById('book').innerHTML=C.map((c,i)=>`<section class="chapter band" id="${c.id}"><div class="wrap">
+document.getElementById('book').innerHTML=C.map((c,i)=>`<section class="chapter band" id="${c.id}" data-col="${c.col}" data-ink="${c.ink}"><div class="wrap">
 <div class="ch-head band" style="background:${c.col};color:${c.ink};border-radius:28px;margin-bottom:26px"><div class="wrap"><div><div class="num">Rozdział ${i+1}</div><h2>${c.t}</h2><p>${c.lead}</p></div><svg viewBox="0 0 400 220" aria-hidden="true">${c.art}</svg></div></div>
-<div class="qs">${c.q.map(q=>`<article class="qa" id="p${q.no}" data-s="${esc((q[0]+' '+q[1]+' '+q[2]).toLowerCase())}" style="border-color:color-mix(in srgb,${c.col} 30%,var(--line))"><h3><span class="n" style="background:${c.col};color:${c.ink}">${q.no}</span><span>${q[0]}</span></h3><p>${q[1]}</p><div class="fact" style="background:${c.fact};color:#1b1d2a"><b style="color:${c.id==='technika'?'#8a5a00':c.col}">Ciekawostka</b>${q[2]}</div></article>`).join('')}</div>
+<div class="qs">${c.q.map(q=>`<article class="qa" id="p${q.no}" data-s="${esc((q[0]+' '+q[1]+' '+q[2]).toLowerCase())}" style="border-color:color-mix(in srgb,${c.col} 30%,var(--line))"><h3><span class="n" style="background:${c.col};color:${c.ink}">${q.no}</span><span>${q[0]}</span></h3><p>${q[1]}</p><div class="fact" style="background:${c.fact};color:#1b1d2a"><b style="color:${c.id==='technika'?'#8a5a00':c.col}">Ciekawostka</b>${q[2]}</div>${VIZ.MAP[q.no]?`<button type="button" class="play scr" data-v="${VIZ.MAP[q.no]}" aria-expanded="false" style="--c:${c.col};--ci:${c.ink}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".25"/><path d="M8 6l6 4-6 4z" fill="currentColor"/></svg><span>Zobacz, jak to działa</span></button><div class="viz scr" hidden style="--c:${c.col}"></div>`:''}</article>`).join('')}</div>
 </div></section>`).join('');
 const inp=document.getElementById('q'),cnt=document.getElementById('count'),em=document.getElementById('empty');
 const all=[...document.querySelectorAll('.qa')];
@@ -296,8 +355,11 @@ all.forEach(a=>{const ok=!v||a.dataset.s.includes(v);a.style.display=ok?'':'none
 document.querySelectorAll('.chapter').forEach(s=>{s.style.display=[...s.querySelectorAll('.qa')].some(a=>a.style.display!=='none')?'':'none'});
 em.style.display=n?'none':'block';cnt.textContent=v?`Znaleziono pytań: ${n}`:''};
 inp.addEventListener('input',filter);
-document.getElementById('rand').addEventListener('click',()=>{inp.value='';filter();const a=all[Math.floor(Math.random()*all.length)];all.forEach(x=>x.classList.remove('hl'));a.classList.add('hl');a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+const openViz=(b,force)=>{const card=b.closest('.qa'),box=card.querySelector('.viz'),on=force||box.hidden;box.hidden=!on;card.classList.toggle('open',on);b.setAttribute('aria-expanded',on);b.querySelector('span').textContent=on?'Schowaj animację':'Zobacz, jak to działa';if(on&&!box.dataset.m){box.dataset.m=1;VIZ.mount(box,b.dataset.v)}};
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>openViz(b)));
+document.getElementById('rand').addEventListener('click',()=>{inp.value='';filter();const a=all[Math.floor(Math.random()*all.length)];all.forEach(x=>x.classList.remove('hl'));a.classList.add('hl');const pb=a.querySelector('.play');if(pb)openViz(pb,true);a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 }
 </script>
+<script src="quiz.js"></script>
 </body>
 </html>
