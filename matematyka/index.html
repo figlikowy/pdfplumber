@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wielka księga matematyki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a children's book, bright, warm, curious; one chapter = one colour
+   IDEA   a printed encyclopedia for kids: cover, contents, colour-coded chapters, "Ciekawostka" boxes
+   PICTURE a big night-sky cover with Earth and a giant question mark; a drawn scene for every chapter
+   COLOUR white ground, ink #1b1d2a; chapter colours indigo, sky blue, leaf green, raspberry, amber, terracotta
+   TYPE   Baloo 2 800 for titles + Nunito for reading
+   LAYOUT screen: cover band, sticky chapter bar with search and "losuj", chapters as full-width bands with two columns of questions; print: A4 pages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141d);--ink:light-dark(#1b1d2a,#eceef6);--soft:light-dark(#5a5e72,#a9adc0);--card:light-dark(#ffffff,#1b1e2a);--line:light-dark(#e3e5ee,#2b2f3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* cover */
+.cover{background:#0b4a44;color:#fff;position:relative;overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.cover h1{font-size:clamp(46px,7vw,86px);font-weight:800}
+.cover h1 span{display:block;font-size:.42em;font-weight:600;color:#ffd84a;margin-top:12px;letter-spacing:0}
+.cover p{font-size:18px;max-width:30em;color:#d9ddff;margin:18px 0 0}
+.cover .art{aspect-ratio:1/1;max-height:520px;width:100%}
+.cover .art svg{width:100%;height:100%;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-weight:800;color:#fff}
+.stats b{font-family:"Baloo 2";font-size:30px;color:#ffd84a;margin-right:6px}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:800 15px Nunito,sans-serif;border:0;border-radius:999px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+#q{font:16px Nunito,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:999px;padding:0 16px;width:12em;background:var(--card);color:var(--ink)}
+#rand{background:var(--ink);color:var(--bg)}
+#count{color:var(--soft);font-size:14px;width:100%;margin:4px 0 0}
+/* dedication + contents (print mostly, also screen) */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.intro h2{font-size:36px;margin-bottom:12px}
+.ded{border:3px dashed var(--line);border-radius:20px;padding:24px}
+.ded .line{border-bottom:2px solid var(--soft);height:44px;margin:8px 0 16px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:19px}
+.toc i{width:18px;height:18px;border-radius:50%;flex:none}
+.toc a{color:inherit;text-decoration:none;flex:1}
+.toc small{color:var(--soft);font-weight:700;white-space:nowrap}
+/* chapters */
+.ch-head{color:#fff}
+.ch-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.ch-head .num{font:800 20px "Baloo 2";opacity:.85}
+.ch-head h2{font-size:clamp(38px,5vw,58px);font-weight:800;margin:4px 0 10px}
+.ch-head p{margin:0;font-size:18px;max-width:30em}
+.ch-head svg{width:100%;height:auto;max-height:260px;display:block}
+.dark-ink{color:#241a00}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.qa{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 24px;break-inside:avoid;scroll-margin-top:90px}
+.qa h3{font-size:25px;font-weight:800;display:flex;gap:12px;align-items:flex-start}
+.qa h3 .n{flex:none;font-size:16px;color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;margin-top:-2px}
+.qa p{margin:10px 0 0}
+.fact{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:15.5px}
+.fact b{font-family:"Baloo 2";font-size:17px;display:block}
+.qa.hl{outline:4px solid #ffb703;outline-offset:3px}
+.qs{grid-auto-flow:dense}
+.qa.open{grid-column:1/-1}
+.play{margin-top:14px;font:800 16px Nunito,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 12px;border:0;border-radius:999px;background:var(--c);color:var(--ci);cursor:pointer;transition:transform .15s}
+.play:hover{transform:translateY(-2px)}
+.play svg{width:24px;height:24px}
+.viz{margin-top:14px}
+.cv{display:block;width:100%;border-radius:16px;touch-action:manipulation;background:#0d1036}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.sl{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:700;flex:1 1 220px}
+.sl b{color:var(--c)}
+:root[data-theme=dark] .sl b{color:inherit}
+.sl input{width:100%;height:32px;accent-color:var(--c);cursor:pointer}
+.vb{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--c);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none}
+.vb:active{transform:scale(.96)}
+.hint{margin:10px 0 0;font-size:15.5px;color:var(--soft)}
+#stars-total{width:100%;margin:0;font-weight:800;color:var(--soft);font-size:14px}
+.quiz{margin-top:30px;border-radius:28px;border:3px solid var(--qc);background:color-mix(in srgb,var(--qc) 9%,var(--bg));padding:clamp(18px,3vw,32px)}
+.qz-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.owl{width:96px;height:106px;flex:none;transform-origin:50% 100%}
+.owl.happy{animation:hop .7s ease}
+.owl.party{animation:hop .6s ease 3}
+.owl.sad{animation:tilt 1s ease forwards}
+.owl.sad .pu{transform:translateY(4px)}
+@keyframes hop{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+@keyframes tilt{20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}100%{transform:rotate(-6deg)}}
+.qz-say{flex:1 1 260px}
+.qz-say h3{font-size:32px}
+.qz-bubble{display:inline-block;margin:8px 0 0;background:var(--card);border:2px solid var(--qc);border-radius:18px 18px 18px 4px;padding:8px 14px;font-weight:800}
+.qz-stars span,.qz-big span{font-size:30px;color:color-mix(in srgb,var(--soft) 40%,transparent);margin-left:2px}
+.qz-stars span.on,.qz-big span.on{color:#f5b301}
+.qz-big span{font-size:56px;display:inline-block}
+.qz-big span.on{animation:pop .6s ease backwards}
+@keyframes pop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3)}100%{transform:none}}
+.qz-n{margin:18px 0 0;color:var(--soft);font-weight:800}
+.qz-q{font:800 clamp(22px,3vw,28px)/1.2 "Baloo 2",Nunito,sans-serif;margin:6px 0 14px}
+.qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.qz-opts button{font:800 17px Nunito,sans-serif;min-height:56px;padding:10px 16px;border-radius:16px;border:3px solid var(--qc);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.qz-opts button:hover:not(:disabled){background:color-mix(in srgb,var(--qc) 15%,var(--card))}
+.qz-opts button:disabled{cursor:default;opacity:.55}
+.qz-opts button.ok{background:#2f9e44;border-color:#2f9e44;color:#fff;opacity:1;animation:glow 1s ease 2}
+.qz-opts button.bad{background:#e03131;border-color:#e03131;color:#fff;opacity:1;animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(47,158,68,.3)}}
+.qz-fb{margin:14px 0 0;font-size:17px;border-radius:14px;padding:0}
+.qz-fb.good,.qz-fb.fix{padding:12px 16px}
+.qz-fb.good{background:color-mix(in srgb,#2f9e44 14%,var(--card))}
+.qz-fb.fix{background:color-mix(in srgb,#f0a202 18%,var(--card))}
+.qz-next{margin-top:14px;font:800 17px Nunito,sans-serif;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--qc);color:var(--qi);cursor:pointer}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){.owl,.qz-big span,.qz-opts button{animation:none!important}}
+.zag{margin-top:12px;border:2px dashed color-mix(in srgb,var(--soft) 45%,transparent);border-radius:14px;padding:10px 14px;font-size:15.5px}
+.zag>b{font-family:"Baloo 2",Nunito,sans-serif;font-size:17px}
+.zag p{margin:4px 0 0}
+.zag summary{cursor:pointer;font-weight:800;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.zag details[open] summary{color:var(--ink)}
+.vin{font:800 18px Nunito,sans-serif;min-height:44px;border:2px solid var(--c);border-radius:12px;padding:0 12px;width:12em;text-transform:uppercase;background:var(--card);color:var(--ink)}
+.game{background:#1b1d2a;color:#fff}
+.g-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.g-head h2{font-size:clamp(36px,5vw,52px)}
+.g-head p{margin:8px 0 0;color:#c9cbe0;max-width:36em}
+.g-best{font-weight:800;color:#ffd84a}
+.g-lv{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.g-lv button{font:800 16px Nunito,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #ffd84a;background:transparent;color:#fff;cursor:pointer}
+.g-lv button[aria-pressed=true]{background:#ffd84a;color:#1b1d2a}
+.g-box{background:#262a3d;border-radius:24px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.g-task{font:800 clamp(44px,8vw,84px)/1 "Baloo 2",Nunito,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.g-ans{font:800 clamp(34px,6vw,56px)/1 "Baloo 2",Nunito,sans-serif;text-align:center;min-height:1.2em;margin-top:12px;color:#ffd84a;border-bottom:3px solid #4a4f6e;padding-bottom:6px}
+.g-ans.ok{color:#8ce99a;animation:pop .35s}
+.g-ans.bad{color:#ff8787;animation:shake .35s}
+.g-meta{display:flex;justify-content:space-between;margin-top:14px;font-weight:800;color:#c9cbe0;font-variant-numeric:tabular-nums}
+.g-bar{height:10px;border-radius:5px;background:#3b4060;margin-top:8px;overflow:hidden}
+.g-bar i{display:block;height:100%;background:#ffd84a;transition:width .2s linear}
+.g-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g-pad button{font:800 24px Nunito,sans-serif;min-height:58px;border-radius:14px;border:0;background:#3b4060;color:#fff;cursor:pointer;touch-action:manipulation}
+.g-pad button:active{background:#4f567f}
+.g-pad .ok{background:#2f9e44}
+.g-start{font:800 22px Nunito,sans-serif;min-height:64px;padding:0 30px;border-radius:999px;border:0;background:#ffd84a;color:#1b1d2a;cursor:pointer}
+.g-end{text-align:center}
+.g-end .owl{margin:0 auto}
+@media(max-width:700px){.g-box{grid-template-columns:minmax(0,1fr)}}
+.empty{color:var(--soft);font-size:18px;text-align:center;padding:40px 0;display:none}
+.mine .lines div{border-bottom:2px solid var(--line);height:46px}
+.mine h2{font-size:36px}
+.mine p{color:var(--soft)}
+.prt{display:none}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:30px 16px 50px}
+@media(max-width:820px){.qs{grid-template-columns:minmax(0,1fr)}.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cover .wrap,.ch-head .wrap{grid-template-columns:minmax(0,1fr)}.cover .art{max-height:300px;order:-1}.ch-head svg{max-height:170px}.tools{margin-left:0;width:100%}#q{flex:1}.chip{padding:0 12px;font-size:14px}.qa{padding:18px}.qa h3{font-size:22px}.bar{position:static}}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}}
+/* print: A4 book */
+@page{size:A4;margin:14mm 14mm 16mm}
+@page :first{margin:0}
+@page{@bottom-center{content:counter(page);font:800 11pt Nunito,sans-serif;color:#777}}
+@page :first{@bottom-center{content:none}}
+@media print{
+:root{color-scheme:light;--bg:#fff;--ink:#1b1d2a;--soft:#5a5e72;--card:#fff;--line:#dfe2ec}
+body{font-size:11.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar,footer,.scr{display:none!important}
+.prt{display:block}
+.band{padding:0}
+.cover{height:297mm;width:210mm;padding:22mm 18mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
+.cover .wrap{display:flex;flex-direction:column;gap:10mm;height:100%;justify-content:space-between}
+.cover .art{max-height:none;height:150mm;width:150mm;margin:0 auto;order:2}
+.cover h1{font-size:54pt}
+.cover p{font-size:14pt}
+.cover .stats{order:3}
+.intro{break-after:page}
+.intro .wrap{gap:12mm}
+.chapter{break-before:page}
+.ch-head{border-radius:8mm;padding:9mm 10mm;margin-bottom:7mm}
+.ch-head svg{max-height:55mm}
+.ch-head h2{font-size:34pt}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.qa{padding:4.5mm 5mm;border-radius:5mm;border-width:1.5px}
+.qa h3{font-size:15.5pt;gap:3mm}
+.qa h3 .n{width:8mm;height:8mm;font-size:10pt}
+.fact{font-size:10.5pt;padding:3mm 4mm}
+.fact b{font-size:11.5pt}
+.mine{break-before:page}
+.zag{border-width:1.5px;padding:2.5mm 3.5mm;font-size:10.5pt;margin-top:3mm}
+.zag>b{font-size:11pt}
+.zag-key{transform:rotate(180deg);text-align:right;font-size:9pt;color:#5a5e72;margin-top:2mm!important}
+.quiz{break-inside:avoid;margin-top:6mm;padding:5mm 6mm;border-radius:5mm}
+.owl{width:22mm;height:24mm}
+.qz-say h3{font-size:18pt}
+.qz-bubble,.qz-stars,.confetti{display:none!important}
+.qz-print ol{margin:3mm 0 0;padding-left:6mm}
+.qz-print li{margin-bottom:2.5mm}
+.qz-print li div{display:flex;flex-wrap:wrap;gap:1mm 7mm;margin-top:1mm}
+.qz-key{transform:rotate(180deg);text-align:right;font-size:9.5pt;color:#5a5e72;margin:2mm 0 0}
+.qa.hl{outline:0}
+.qa.open{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <h1>Wielka księga matematyki<span>Liczby, kształty i sprytne sztuczki</span></h1>
+      <p>Sześćdziesiąt pytań o liczby, rachunki, kształty, miary i łamigłówki, dla klas 2–4. Przy każdym jest ciekawostka i zagadka dla bystrzaka, przy wielu gra albo animacja, na końcu rozdziału quiz z sową Pytalską, a na końcu książki wyścig z czasem.</p>
+      <div class="stats"><span><b>60</b>pytań</span><span><b>60</b>zagadek</span><span><b>49</b>gier i animacji</span><span><b>6</b>quizów</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1c8a7c" stop-opacity=".9"/><stop offset="1" stop-color="#0b4a44" stop-opacity="0"/></radialGradient><path id="st" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z"/></defs>
+        <circle cx="200" cy="210" r="200" fill="url(#glow)"/>
+        <g fill="#fff" id="stars" opacity=".5"></g>
+        <path d="M40 120L110 20 180 120Z" fill="#ffd84a"/><path d="M110 20L180 120H130Z" fill="#e6b800"/>
+        <rect x="250" y="40" width="100" height="100" rx="10" fill="#ff8fab" transform="rotate(12 300 90)"/>
+        <circle cx="330" cy="250" r="46" fill="#74c0fc"/><path d="M330 204a46 46 0 0 1 0 92a30 46 0 0 0 0-92z" fill="#4dabf7"/>
+        <rect x="20" y="300" width="160" height="34" rx="6" fill="#f08c00" transform="rotate(-10 100 317)"/>
+        <g transform="rotate(-10 100 317)" fill="#5a3a00"><rect x="34" y="300" width="3" height="16"/><rect x="54" y="300" width="3" height="10"/><rect x="74" y="300" width="3" height="16"/><rect x="94" y="300" width="3" height="10"/><rect x="114" y="300" width="3" height="16"/><rect x="134" y="300" width="3" height="10"/><rect x="154" y="300" width="3" height="16"/></g>
+        <g font-family="Baloo 2,sans-serif" font-weight="800" text-anchor="middle"><text x="60" y="220" font-size="64" fill="#8ce99a">+</text><text x="250" y="200" font-size="56" fill="#fff">×</text><text x="210" y="380" font-size="54" fill="#ffd84a">÷</text><text x="360" y="370" font-size="60" fill="#ff8fab">=</text><text x="120" y="270" font-size="40" fill="#fff" opacity=".8">7</text><text x="300" y="330" font-size="36" fill="#fff" opacity=".8">3</text></g>
+        <g transform="translate(150 150) scale(1.1)"><path d="M20 30 14 8 36 22Z M80 30 86 8 64 22Z" fill="#7a4d22"/><ellipse cx="50" cy="62" rx="38" ry="44" fill="#8a5a2b"/><ellipse cx="50" cy="74" rx="24" ry="28" fill="#f3d9b1"/><circle cx="35" cy="44" r="14" fill="#fff"/><circle cx="65" cy="44" r="14" fill="#fff"/><circle cx="36" cy="46" r="6" fill="#1b1d2a"/><circle cx="64" cy="46" r="6" fill="#1b1d2a"/><path d="M44 54 50 64 56 54Z" fill="#f0a202"/><path d="M38 104 34 110M46 106 46 110M62 104 66 110M54 106 54 110" stroke="#f0a202" stroke-width="4" stroke-linecap="round"/><rect x="14" y="86" width="40" height="28" rx="3" fill="#fff" transform="rotate(-8 34 100)"/><text x="34" y="106" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#0b4a44" transform="rotate(-8 34 100)">2+2</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="bar scr" aria-label="Rozdziały">
+  <div class="wrap">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div class="tools">
+      <label for="q" style="position:absolute;left:-9999px">Szukaj pytania</label>
+      <input id="q" type="search" placeholder="Szukaj, np. zegar, zero, pizza" autocomplete="off">
+      <button id="rand" class="chip" type="button">Losuj pytanie</button>
+    </div>
+    <p id="count"></p><p id="stars-total" class="scr"></p>
+  </div>
+</nav>
+
+<section class="band intro">
+  <div class="wrap">
+    <div class="ded">
+      <h2>Ta książka należy do</h2>
+      <div class="line"></div>
+      <p style="margin:0">Podarowana przez</p>
+      <div class="line"></div>
+      <p style="margin:0">Data</p>
+      <div class="line"></div>
+      <p style="margin:0;color:var(--soft)">Wpisz imiona długopisem po wydrukowaniu.</p>
+    </div>
+    <div>
+      <h2>Spis treści</h2>
+      <ul class="toc" id="toc"></ul>
+      <p style="color:var(--soft);margin:14px 0 0">Książkę można czytać od dowolnego miejsca. Wybierz pytanie, które cię ciekawi, i zacznij od niego.</p>
+    </div>
+  </div>
+</section>
+
+<main id="book"></main>
+<p class="empty band" id="empty">Nie ma takiego pytania. Może dopiszesz je na ostatniej stronie jako własne zadanie?</p>
+
+<section class="band game scr" id="wyscig">
+  <div class="wrap">
+    <div class="g-head"><div><h2>Wyścig z sową</h2><p>Masz 60 sekund. Rozwiąż jak najwięcej zadań! Wpisuj odpowiedź klawiaturą albo przyciskami.</p></div><div class="g-best" id="g-best"></div></div>
+    <div class="g-lv" id="g-lv" role="group" aria-label="Poziom"></div>
+    <div class="g-box" id="g-box"></div>
+  </div>
+</section>
+
+<section class="band mine">
+  <div class="wrap">
+    <h2>Moje własne zadania</h2>
+    <p>Wymyśl zadanie albo zagadkę dla rodziców i zapisz je tutaj. Odpowiedź możesz zapisać na odwrocie.</p>
+    <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+</section>
+<footer>Wielka księga matematyki dla klas 2–4. Wersja do czytania na ekranie; ta sama strona drukuje się jako książka A4.</footer>
+
+<script src="dane.js"></script>
+<script src="viz.js"></script>
+<script>
+{
+const C=window.BOOK;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let k=0;
+C.forEach(c=>c.q.forEach(q=>q.no=++k));
+// stars on cover
+{let s=7,g=document.getElementById('stars'),h='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<40;i++){h+=`<circle class="tw" style="animation-delay:${(r()*3).toFixed(2)}s" cx="${(r()*400).toFixed(1)}" cy="${(r()*260).toFixed(1)}" r="${(0.8+r()*1.8).toFixed(1)}" opacity="${(.5+r()*.5).toFixed(2)}"/>`}h+=`<use href="#st" x="340" y="200" fill="#ffd84a"/><use href="#st" x="40" y="180" fill="#fff"/>`;g.innerHTML=h}
+document.getElementById('chips').innerHTML=C.map(c=>`<a class="chip" href="#${c.id}" style="background:${c.col};color:${c.ink}">${c.t}</a>`).join('')+'<a class="chip" href="#wyscig" style="background:#1b1d2a;color:#fff">Wyścig z sową</a>';
+document.getElementById('toc').innerHTML=C.map((c,i)=>`<li><i style="background:${c.col}"></i><a href="#${c.id}">${i+1}. ${c.t}</a><small>pytania ${c.q[0].no}–${c.q[c.q.length-1].no}</small></li>`).join('')+`<li><i style="background:var(--soft)"></i><span style="flex:1">Wyścig z sową i moje zadania</span><small>na końcu</small></li>`;
+document.getElementById('book').innerHTML=C.map((c,i)=>`<section class="chapter band" id="${c.id}" data-col="${c.col}" data-ink="${c.ink}"><div class="wrap">
+<div class="ch-head band" style="background:${c.col};color:${c.ink};border-radius:28px;margin-bottom:26px"><div class="wrap"><div><div class="num">Rozdział ${i+1}</div><h2>${c.t}</h2><p>${c.lead}</p></div><svg viewBox="0 0 400 220" aria-hidden="true">${c.art}</svg></div></div>
+<div class="qs">${c.q.map(q=>`<article class="qa" id="p${q.no}" data-s="${esc((q[0]+' '+q[1]+' '+q[2]+' '+q[3]).toLowerCase())}" style="border-color:color-mix(in srgb,${c.col} 30%,var(--line))"><h3><span class="n" style="background:${c.col};color:${c.ink}">${q.no}</span><span>${q[0]}</span></h3><p>${q[1]}</p><div class="fact" style="background:${c.fact};color:#1b1d2a"><b style="color:${c.id==='mierzenie'?'#8a5a00':c.col}">Ciekawostka</b>${q[2]}</div><div class="zag"><b>Zagadka dla bystrzaka</b><p>${q[3]}</p><details class="scr"><summary>Pokaż odpowiedź</summary><p>${q[4]}</p></details><p class="prt zag-key">Odpowiedź: ${q[4]}</p></div>${VIZ.MAP[q.no]?`<button type="button" class="play scr" data-v="${VIZ.MAP[q.no]}" aria-expanded="false" style="--c:${c.col};--ci:${c.ink}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".25"/><path d="M8 6l6 4-6 4z" fill="currentColor"/></svg><span>Zobacz, jak to działa</span></button><div class="viz scr" hidden style="--c:${c.col}"></div>`:''}</article>`).join('')}</div>
+</div></section>`).join('');
+const inp=document.getElementById('q'),cnt=document.getElementById('count'),em=document.getElementById('empty');
+const all=[...document.querySelectorAll('.qa')];
+const filter=()=>{const v=inp.value.trim().toLowerCase();let n=0;
+all.forEach(a=>{const ok=!v||a.dataset.s.includes(v);a.style.display=ok?'':'none';if(ok)n++});
+document.querySelectorAll('.chapter').forEach(s=>{s.style.display=[...s.querySelectorAll('.qa')].some(a=>a.style.display!=='none')?'':'none'});
+em.style.display=n?'none':'block';cnt.textContent=v?`Znaleziono pytań: ${n}`:''};
+inp.addEventListener('input',filter);
+const openViz=(b,force)=>{const card=b.closest('.qa'),box=card.querySelector('.viz'),on=force||box.hidden;box.hidden=!on;card.classList.toggle('open',on);b.setAttribute('aria-expanded',on);b.querySelector('span').textContent=on?'Schowaj animację':'Zobacz, jak to działa';if(on&&!box.dataset.m){box.dataset.m=1;VIZ.mount(box,b.dataset.v)}};
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>openViz(b)));
+document.getElementById('rand').addEventListener('click',()=>{inp.value='';filter();const a=all[Math.floor(Math.random()*all.length)];all.forEach(x=>x.classList.remove('hl'));a.classList.add('hl');const pb=a.querySelector('.play');if(pb)openViz(pb,true);a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+}
+</script>
+<script src="quiz.js"></script>
+<script src="gra.js"></script>
+</body>
+</html>
