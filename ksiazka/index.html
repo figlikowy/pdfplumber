@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wielka księga pytań</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a children's book, bright, warm, curious; one chapter = one colour
+   IDEA   a printed encyclopedia for kids: cover, contents, colour-coded chapters, "Ciekawostka" boxes
+   PICTURE a big night-sky cover with Earth and a giant question mark; a drawn scene for every chapter
+   COLOUR white ground, ink #1b1d2a; chapter colours indigo, sky blue, leaf green, raspberry, amber, terracotta
+   TYPE   Baloo 2 800 for titles + Nunito for reading
+   LAYOUT screen: cover band, sticky chapter bar with search and "losuj", chapters as full-width bands with two columns of questions; print: A4 pages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141d);--ink:light-dark(#1b1d2a,#eceef6);--soft:light-dark(#5a5e72,#a9adc0);--card:light-dark(#ffffff,#1b1e2a);--line:light-dark(#e3e5ee,#2b2f3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* cover */
+.cover{background:#141a4a;color:#fff;position:relative;overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.cover h1{font-size:clamp(46px,7vw,86px);font-weight:800}
+.cover h1 span{display:block;font-size:.42em;font-weight:600;color:#ffd84a;margin-top:12px;letter-spacing:0}
+.cover p{font-size:18px;max-width:30em;color:#d9ddff;margin:18px 0 0}
+.cover .art{aspect-ratio:1/1;max-height:520px;width:100%}
+.cover .art svg{width:100%;height:100%;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-weight:800;color:#fff}
+.stats b{font-family:"Baloo 2";font-size:30px;color:#ffd84a;margin-right:6px}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:800 15px Nunito,sans-serif;border:0;border-radius:999px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+#q{font:16px Nunito,sans-serif;min-height:44px;border:2px solid var(--line);border-radius:999px;padding:0 16px;width:12em;background:var(--card);color:var(--ink)}
+#rand{background:var(--ink);color:var(--bg)}
+#count{color:var(--soft);font-size:14px;width:100%;margin:4px 0 0}
+/* dedication + contents (print mostly, also screen) */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.intro h2{font-size:36px;margin-bottom:12px}
+.ded{border:3px dashed var(--line);border-radius:20px;padding:24px}
+.ded .line{border-bottom:2px solid var(--soft);height:44px;margin:8px 0 16px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:19px}
+.toc i{width:18px;height:18px;border-radius:50%;flex:none}
+.toc a{color:inherit;text-decoration:none;flex:1}
+.toc small{color:var(--soft);font-weight:700;white-space:nowrap}
+/* chapters */
+.ch-head{color:#fff}
+.ch-head .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.ch-head .num{font:800 20px "Baloo 2";opacity:.85}
+.ch-head h2{font-size:clamp(38px,5vw,58px);font-weight:800;margin:4px 0 10px}
+.ch-head p{margin:0;font-size:18px;max-width:30em}
+.ch-head svg{width:100%;height:auto;max-height:260px;display:block}
+.dark-ink{color:#241a00}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.qa{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 24px;break-inside:avoid;scroll-margin-top:90px}
+.qa h3{font-size:25px;font-weight:800;display:flex;gap:12px;align-items:flex-start}
+.qa h3 .n{flex:none;font-size:16px;color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;margin-top:-2px}
+.qa p{margin:10px 0 0}
+.fact{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:15.5px}
+.fact b{font-family:"Baloo 2";font-size:17px;display:block}
+.qa.hl{outline:4px solid #ffb703;outline-offset:3px}
+.empty{color:var(--soft);font-size:18px;text-align:center;padding:40px 0;display:none}
+.mine .lines div{border-bottom:2px solid var(--line);height:46px}
+.mine h2{font-size:36px}
+.mine p{color:var(--soft)}
+.prt{display:none}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:30px 16px 50px}
+@media(max-width:820px){.qs{grid-template-columns:minmax(0,1fr)}.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cover .wrap,.ch-head .wrap{grid-template-columns:minmax(0,1fr)}.cover .art{max-height:300px;order:-1}.ch-head svg{max-height:170px}.tools{margin-left:0;width:100%}#q{flex:1}.chip{padding:0 12px;font-size:14px}.qa{padding:18px}.qa h3{font-size:22px}.bar{position:static}}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}}
+/* print: A4 book */
+@page{size:A4;margin:14mm 14mm 16mm}
+@page :first{margin:0}
+@page{@bottom-center{content:counter(page);font:800 11pt Nunito,sans-serif;color:#777}}
+@page :first{@bottom-center{content:none}}
+@media print{
+:root{color-scheme:light;--bg:#fff;--ink:#1b1d2a;--soft:#5a5e72;--card:#fff;--line:#dfe2ec}
+body{font-size:11.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar,footer,.scr{display:none!important}
+.prt{display:block}
+.band{padding:0}
+.cover{height:297mm;width:210mm;padding:22mm 18mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
+.cover .wrap{display:flex;flex-direction:column;gap:10mm;height:100%;justify-content:space-between}
+.cover .art{max-height:none;height:150mm;width:150mm;margin:0 auto;order:2}
+.cover h1{font-size:54pt}
+.cover p{font-size:14pt}
+.cover .stats{order:3}
+.intro{break-after:page}
+.intro .wrap{gap:12mm}
+.chapter{break-before:page}
+.ch-head{border-radius:8mm;padding:9mm 10mm;margin-bottom:7mm}
+.ch-head svg{max-height:55mm}
+.ch-head h2{font-size:34pt}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.qa{padding:4.5mm 5mm;border-radius:5mm;border-width:1.5px}
+.qa h3{font-size:15.5pt;gap:3mm}
+.qa h3 .n{width:8mm;height:8mm;font-size:10pt}
+.fact{font-size:10.5pt;padding:3mm 4mm}
+.fact b{font-size:11.5pt}
+.mine{break-before:page}
+.qa.hl{outline:0}
+}
+</style>
+</head>
+<body>
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <h1>Wielka księga pytań<span>Dlaczego? Jak? Skąd?</span></h1>
+      <p>Sześćdziesiąt ważnych pytań o kosmos, pogodę, zwierzęta, ludzkie ciało, maszyny i dawne czasy. Odpowiedzi są krótkie i proste, a przy każdej czeka ciekawostka.</p>
+      <div class="stats"><span><b>6</b>rozdziałów</span><span><b>60</b>pytań</span><span><b>60</b>ciekawostek</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a4bd1" stop-opacity=".9"/><stop offset="1" stop-color="#141a4a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb3ff"/><stop offset="1" stop-color="#1557b0"/></linearGradient>
+          <clipPath id="eclip"><circle cx="200" cy="250" r="108"/></clipPath>
+          <path id="st" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z"/>
+        </defs>
+        <circle cx="200" cy="220" r="200" fill="url(#glow)"/>
+        <g fill="#fff" id="stars"></g>
+        <circle cx="200" cy="250" r="108" fill="url(#sea)"/>
+        <g clip-path="url(#eclip)" fill="#3fbf6a">
+          <path d="M120 180c30-20 70-10 78 18s-30 34-36 60-30 40-52 20-20-78 10-98z"/>
+          <path d="M240 160c26 4 52 26 44 50s-34 12-40 34 22 50-6 70-40-30-40-60 10-98 42-94z"/>
+          <path d="M150 330c20-6 60 0 70 16s-60 30-80 12z"/>
+          <circle cx="232" cy="290" r="150" fill="#0b2a66" opacity=".28" transform="translate(70 0)"/>
+        </g>
+        <circle cx="200" cy="250" r="108" fill="none" stroke="#bfe2ff" stroke-width="3" opacity=".6"/>
+        <ellipse cx="200" cy="250" rx="170" ry="34" fill="none" stroke="#ffd84a" stroke-width="5" transform="rotate(-14 200 250)" stroke-dasharray="320 60"/>
+        <circle cx="45" cy="285" r="12" fill="#ffd84a" transform="rotate(-14 200 250)"/>
+        <g transform="translate(270 22) rotate(12)">
+          <path d="M20 54c0-38 28-54 56-54s52 20 52 46c0 30-38 38-38 66v8" fill="none" stroke="#ffd84a" stroke-width="26" stroke-linecap="round"/>
+          <circle cx="90" cy="160" r="15" fill="#ffd84a"/>
+        </g>
+        <circle cx="70" cy="80" r="26" fill="#f2f0e6"/><circle cx="82" cy="72" r="24" fill="#141a4a"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="bar scr" aria-label="Rozdziały">
+  <div class="wrap">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div class="tools">
+      <label for="q" style="position:absolute;left:-9999px">Szukaj pytania</label>
+      <input id="q" type="search" placeholder="Szukaj, np. tęcza, kot, serce" autocomplete="off">
+      <button id="rand" class="chip" type="button">Losuj pytanie</button>
+    </div>
+    <p id="count"></p>
+  </div>
+</nav>
+
+<section class="band intro">
+  <div class="wrap">
+    <div class="ded">
+      <h2>Ta książka należy do</h2>
+      <div class="line"></div>
+      <p style="margin:0">Podarowana przez</p>
+      <div class="line"></div>
+      <p style="margin:0">Data</p>
+      <div class="line"></div>
+      <p style="margin:0;color:var(--soft)">Wpisz imiona długopisem po wydrukowaniu.</p>
+    </div>
+    <div>
+      <h2>Spis treści</h2>
+      <ul class="toc" id="toc"></ul>
+      <p style="color:var(--soft);margin:14px 0 0">Książkę można czytać od dowolnego miejsca. Wybierz pytanie, które cię ciekawi, i zacznij od niego.</p>
+    </div>
+  </div>
+</section>
+
+<main id="book"></main>
+<p class="empty band" id="empty">Nie ma takiego pytania. Może dopiszesz je na ostatniej stronie?</p>
+
+<section class="band mine">
+  <div class="wrap">
+    <h2>Moje własne pytania</h2>
+    <p>Na co jeszcze chcesz znać odpowiedź? Zapisz to tutaj i poszukajcie odpowiedzi razem.</p>
+    <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+</section>
+<footer>Wielka księga pytań. Wersja do czytania na ekranie; ta sama strona drukuje się jako książka A4.</footer>
+
+<script>
+{
+const C=[
+{id:"kosmos",t:"Kosmos",col:"#2b3196",fact:"#e6e8ff",ink:"#fff",lead:"Gwiazdy, planety, Księżyc i to, co dzieje się wysoko nad naszymi głowami.",
+art:`<rect width="400" height="220" rx="20" fill="#1c2170"/><g fill="#fff">${[[30,30],[90,60],[150,24],[330,40],[370,110],[60,170],[250,190],[300,150],[200,40],[120,120]].map(([x,y],i)=>`<circle class="tw" style="animation-delay:${i*.3}s" cx="${x}" cy="${y}" r="${1.5+i%3}"/>`).join('')}</g><circle cx="200" cy="115" r="56" fill="#f39b3b"/><path d="M200 59a56 56 0 0 1 0 112a40 56 0 0 0 0-112z" fill="#c66a1c"/><ellipse cx="200" cy="115" rx="98" ry="20" fill="none" stroke="#ffd84a" stroke-width="7" transform="rotate(-12 200 115)"/><circle cx="330" cy="170" r="22" fill="#e8e6dc"/><circle cx="323" cy="164" r="5" fill="#c9c6b8"/><circle cx="337" cy="178" r="4" fill="#c9c6b8"/>`,
+q:[
+["Dlaczego niebo jest niebieskie?","Światło słońca wygląda na białe, ale tak naprawdę jest mieszanką wszystkich kolorów tęczy. Gdy przechodzi przez powietrze, maleńkie cząsteczki rozrzucają je na boki. Najmocniej rozpraszają kolor niebieski, więc niebieskie światło dociera do naszych oczu ze wszystkich stron nieba.","Na Marsie jest odwrotnie: niebo w dzień jest rudawe, a zachody słońca mają niebieski kolor."],
+["Dlaczego Księżyc zmienia kształt?","Księżyc sam nie świeci, tylko odbija światło Słońca. Zawsze połowa Księżyca jest oświetlona, ale krążąc wokół Ziemi, pokazuje nam tę jasną połowę raz w całości, raz tylko kawałek. Tak powstają fazy: nów, sierp, pierwsza kwadra, pełnia i z powrotem.","Pełny cykl faz trwa około 29 i pół dnia. Księżyc zawsze odwraca się do nas tą samą stroną."],
+["Dlaczego gwiazdy mrugają?","Gwiazdy świecą równo, ale ich światło musi przejść przez naszą atmosferę. Powietrze cały czas faluje: jest cieplejsze i zimniejsze, porusza się. Przez to promyk światła lekko drga i nam się wydaje, że gwiazda mruga.","Astronauci w kosmosie widzą gwiazdy, które wcale nie migoczą, bo nie ma tam powietrza."],
+["Dlaczego jest dzień i noc?","Ziemia kręci się wokół własnej osi jak bączek. Jeden pełny obrót trwa dobę, czyli 24 godziny. Ta strona Ziemi, która jest zwrócona do Słońca, ma dzień, a ta odwrócona ma noc.","Na równiku powierzchnia Ziemi pędzi z prędkością około 1670 km na godzinę, a my tego wcale nie czujemy."],
+["Skąd się biorą pory roku?","Oś Ziemi jest przechylona. Kiedy Ziemia krąży wokół Słońca, raz nasza część świata jest nachylona do Słońca i wtedy mamy lato: dni są długie, a promienie padają bardziej prosto. Pół roku później jesteśmy odchyleni od Słońca i przychodzi zima.","Gdy w Polsce jest zima, w Australii jest lato. Tam Boże Narodzenie spędza się często na plaży."],
+["Czym jest Słońce?","Słońce to gwiazda, wielka kula bardzo gorącego gazu. W jego środku malutkie cząsteczki wodoru zderzają się i łączą, a przy tym wydziela się ogromnie dużo światła i ciepła. Inne gwiazdy na niebie to też słońca, tylko leżą dużo dalej.","Światło ze Słońca leci do Ziemi około 8 minut. W Słońcu zmieściłoby się ponad milion takich planet jak Ziemia."],
+["Dlaczego astronauci unoszą się w stacji kosmicznej?","Ziemia przyciąga stację prawie tak mocno jak nas na ziemi. Ale stacja leci do przodu tak szybko, że ciągle spada i ciągle omija Ziemię, krążąc wokół niej. Astronauci spadają razem ze stacją, więc unoszą się w środku jak w windzie, która leci w dół.","Międzynarodowa Stacja Kosmiczna okrąża Ziemię w około półtorej godziny, więc astronauci widzą około 16 wschodów słońca na dobę."],
+["Czy na innych planetach jest życie?","Jeszcze tego nie wiemy. Naukowcy szukają śladów życia na Marsie, gdzie kiedyś płynęły rzeki, i na księżycach Jowisza i Saturna, które pod lodem mają oceany wody. Jak dotąd życie znamy tylko z Ziemi.","Astronomowie odkryli już ponad 5000 planet krążących wokół innych gwiazd."],
+["Co to jest czarna dziura?","To miejsce w kosmosie, gdzie bardzo dużo materii jest ściśnięte w małej przestrzeni. Jej przyciąganie jest tak silne, że nic nie może z niej uciec, nawet światło. Czarna dziura powstaje na przykład wtedy, gdy olbrzymia gwiazda kończy życie i zapada się.","W 2019 roku naukowcy pokazali pierwsze zdjęcie czarnej dziury. Wyglądała jak świecący pomarańczowy pierścień."],
+["Dlaczego planety są okrągłe?","Planeta przyciąga wszystko do swojego środka, ze wszystkich stron jednakowo. Dlatego przez miliony lat skały i gazy ułożyły się w kształt kuli. Małe skały w kosmosie, jak planetoidy, mają za słabe przyciąganie i często wyglądają jak ziemniaki.","Ziemia nie jest idealną kulą. Bo się kręci, jest odrobinę spłaszczona na biegunach i grubsza na równiku."]
+]},
+{id:"ziemia",t:"Ziemia i pogoda",col:"#1272c4",fact:"#e2f1ff",ink:"#fff",lead:"Deszcz, burze, tęcze, wulkany i morza. Skąd się biorą i jak działają.",
+art:`<rect width="400" height="220" rx="20" fill="#8fd0ff"/><circle cx="320" cy="60" r="30" fill="#ffd84a"/><g fill="none" stroke-width="10">${["#e63946","#f4a261","#ffd84a","#52b788","#3a86ff","#7b2cbf"].map((c,i)=>`<path d="M60 220a140 140 0 0 1 280 0" stroke="${c}" transform="translate(${i*10} ${i*10}) scale(${1-i*.05})" transform-origin="200 220"/>`).join('')}</g><path d="M0 190q60-40 120-10t140-10 140 0v50H0z" fill="#2e8b3a"/><path d="M0 205q80-20 160 0t240-10v25H0z" fill="#23702e"/><g fill="#fff"><circle cx="90" cy="70" r="26"/><circle cx="120" cy="58" r="32"/><circle cx="152" cy="72" r="24"/><rect x="66" y="70" width="110" height="26" rx="13"/></g><g stroke="#1272c4" stroke-width="4" stroke-linecap="round"><path d="M95 108l-6 14M120 108l-6 14M145 108l-6 14"/></g>`,
+q:[
+["Dlaczego pada deszcz?","Słońce ogrzewa wodę w morzach, jeziorach i kałużach, a ona zamienia się w niewidzialną parę i unosi się do góry. Wysoko jest zimno, więc para skrapla się w maleńkie kropelki, z których powstają chmury. Kropelki łączą się w coraz większe, aż robią się tak ciężkie, że spadają jako deszcz.","Ta sama woda krąży po Ziemi od milionów lat. Możliwe, że pijesz wodę, którą kiedyś pił dinozaur."],
+["Skąd się bierze tęcza?","Kiedy świeci słońce, a w powietrzu są krople deszczu, każda kropla działa jak malutki pryzmat. Rozszczepia białe światło na kolory: czerwony, pomarańczowy, żółty, zielony, niebieski, granatowy i fioletowy. Tęczę widać tylko wtedy, gdy słońce masz za plecami.","Z samolotu można czasem zobaczyć tęczę w kształcie pełnego koła."],
+["Dlaczego grzmi i błyska się?","W wielkiej burzowej chmurze kawałki lodu i krople wody zderzają się i gromadzą ładunki elektryczne. Gdy jest ich bardzo dużo, przeskakuje ogromna iskra, czyli piorun. Piorun w ułamku sekundy mocno rozgrzewa powietrze, które gwałtownie się rozszerza, i to słyszymy jako grzmot.","Policz sekundy od błysku do grzmotu i podziel przez 3. Wyjdzie mniej więcej, ile kilometrów od ciebie jest burza."],
+["Dlaczego morze jest słone?","Deszcz spływa po skałach i rozpuszcza w nich odrobinę soli i minerałów. Rzeki niosą je do morza. Woda z morza paruje do chmur, ale sól zostaje na dole. Tak przez miliony lat morza stawały się coraz bardziej słone.","W Morzu Martwym jest tyle soli, że człowiek unosi się na wodzie i może czytać gazetę, leżąc na plecach."],
+["Skąd się biorą wulkany?","Głęboko pod nami jest tak gorąco, że skały się topią. Ta roztopiona skała to magma. Gdy znajdzie szczelinę w skorupie Ziemi, wydostaje się na powierzchnię razem z gazem i popiołem. Magmę, która wypłynęła na zewnątrz, nazywamy lawą.","Największy znany wulkan to Olympus Mons na Marsie. Jest około dwa i pół raza wyższy od Mount Everestu."],
+["Dlaczego są trzęsienia ziemi?","Powierzchnia Ziemi składa się z wielkich kawałków, płyt, które powoli się przesuwają. Czasem płyty zahaczają o siebie i przez lata nic się nie dzieje. Potem nagle się przesuwają, a ziemia drży. W Polsce trzęsienia ziemi są bardzo słabe i rzadkie.","Płyty przesuwają się mniej więcej tak szybko, jak rosną ci paznokcie: kilka centymetrów na rok."],
+["Skąd się bierze wiatr?","Słońce ogrzewa Ziemię nierówno: ląd szybciej niż wodę, a łąkę inaczej niż las. Ciepłe powietrze jest lżejsze i unosi się do góry, a na jego miejsce napływa chłodniejsze. Ten ruch powietrza to właśnie wiatr.","Nad morzem w dzień wiatr wieje zwykle od morza na ląd, a nocą odwrotnie."],
+["Dlaczego śnieg jest biały?","Każdy płatek śniegu jest z przezroczystego lodu. Ale ma mnóstwo maleńkich ścianek i krawędzi, które odbijają światło we wszystkie strony. Odbijają wszystkie kolory naraz, a wszystkie kolory razem widzimy jako biel.","Płatki śniegu prawie zawsze mają sześć ramion. Nie da się znaleźć dwóch identycznych."],
+["Dlaczego zimą jest zimno?","Zimą Słońce wznosi się nisko nad horyzontem. Jego promienie padają na ziemię ukośnie i rozkładają się na większą powierzchnię, więc mniej ją grzeją. Do tego dzień jest krótki, a długa noc pozwala ziemi się wychłodzić.","Zimą Ziemia jest akurat trochę bliżej Słońca niż latem. Pory roku zależą od nachylenia, nie od odległości."],
+["Skąd wiadomo, jaka będzie pogoda?","Na całym świecie stacje pogodowe mierzą temperaturę, wiatr i wilgotność. Do tego dochodzą zdjęcia z satelitów i pomiary z balonów. Potężne komputery liczą, jak będzie się poruszało powietrze, i z tego powstaje prognoza.","Prognoza na jutro sprawdza się zwykle bardzo dobrze, ale na za dwa tygodnie to już raczej zgadywanie."]
+]},
+{id:"przyroda",t:"Zwierzęta i rośliny",col:"#2b8a3e",fact:"#e3f6e6",ink:"#fff",lead:"Dlaczego koty mruczą, ptaki odlatują, a liście zmieniają kolor.",
+art:`<rect width="400" height="220" rx="20" fill="#d7f2c9"/><circle cx="60" cy="50" r="24" fill="#ffd84a"/><path d="M0 180q100-30 200 0t200 0v40H0z" fill="#6cc04a"/><rect x="186" y="110" width="28" height="90" rx="8" fill="#8a5a2b"/><rect x="200" y="110" width="14" height="90" rx="6" fill="#6b4320"/><g fill="#2b8a3e"><circle cx="200" cy="80" r="56"/><circle cx="152" cy="100" r="36"/><circle cx="250" cy="100" r="38"/></g><g fill="#3aa64f"><circle cx="186" cy="64" r="30"/><circle cx="160" cy="92" r="18"/></g><g fill="#e63946"><circle cx="230" cy="70" r="7"/><circle cx="176" cy="112" r="7"/><circle cx="250" cy="110" r="7"/></g><g transform="translate(320 120)"><ellipse rx="18" ry="13" fill="#ffd84a"/><path d="M-6-13v26M4-12v24" stroke="#241a00" stroke-width="5"/><ellipse cx="-4" cy="-18" rx="10" ry="7" fill="#fff" opacity=".85"/><ellipse cx="8" cy="-17" rx="9" ry="6" fill="#fff" opacity=".85"/></g>`,
+q:[
+["Dlaczego liście są zielone?","W liściach jest zielony barwnik, chlorofil. Dzięki niemu roślina łapie światło słoneczne i z wody oraz dwutlenku węgla z powietrza robi sobie jedzenie, czyli cukier. Przy okazji oddaje tlen, którym oddychamy. Ten proces nazywa się fotosyntezą.","Jedno duże drzewo wytwarza w ciągu roku tyle tlenu, ile potrzebuje kilka osób."],
+["Dlaczego jesienią liście żółkną i spadają?","Jesienią jest mniej słońca, więc drzewo przestaje robić zielony chlorofil. Gdy zieleń znika, widać żółte i pomarańczowe barwniki, które były w liściu cały czas. Drzewo zrzuca liście, bo zimą nie miałoby wody, żeby je utrzymać, a mróz by je zniszczył.","Igły sosny i świerku są pokryte woskiem i dobrze znoszą mróz, dlatego te drzewa są zielone całą zimę."],
+["Dlaczego koty mruczą?","Kot mruczy, gdy mięśnie w jego gardle bardzo szybko drgają przy każdym wdechu i wydechu. Najczęściej oznacza to, że jest mu dobrze. Ale koty mruczą też, gdy są chore albo zdenerwowane, prawdopodobnie po to, żeby się uspokoić.","Naukowcy podejrzewają, że drgania mruczenia mogą pomagać kotom w gojeniu się kości i mięśni."],
+["Dlaczego psy merdają ogonem?","Ogon to dla psa sposób mówienia. Szerokie, luźne merdanie zwykle znaczy radość. Ale sztywny ogon, który szybko drga wysoko w górze, może oznaczać zdenerwowanie. Dlatego zanim pogłaszczesz obcego psa, zawsze zapytaj właściciela.","Badania pokazały, że gdy pies się cieszy, częściej merda bardziej w prawą stronę."],
+["Skąd ptaki wiedzą, dokąd lecieć jesienią?","Ptaki wędrowne korzystają z kilku wskazówek naraz: z położenia Słońca, z gwiazd w nocy, z rzek i gór, które zapamiętały. Wiele z nich wyczuwa też pole magnetyczne Ziemi, jakby miały w głowie kompas.","Rybitwa popielata co roku leci z Arktyki na Antarktydę i z powrotem, pokonując około 70 000 kilometrów."],
+["Dlaczego niedźwiedzie śpią zimą?","Zimą trudno znaleźć jedzenie. Dlatego jesienią niedźwiedź dużo je i robi zapas tłuszczu. Potem kładzie się w gawrze, a jego serce bije wolniej i oddycha rzadziej. Przez całą zimę żyje z zapasów tłuszczu.","Niedźwiedzica rodzi młode zimą w gawrze. Maluchy są wtedy małe jak wiewiórki."],
+["Jak ryby oddychają pod wodą?","W wodzie jest rozpuszczony tlen, choć go nie widać. Ryba łyka wodę, a ta przepływa przez skrzela, które wyłapują z niej tlen. Potem woda wypływa szparami po bokach głowy.","Delfiny i wieloryby nie są rybami. Oddychają płucami i muszą wypływać na powierzchnię po powietrze."],
+["Dlaczego zebra ma paski?","Naukowcy długo się nad tym zastanawiali. Badania pokazują, że paski utrudniają lądowanie gryzącym muchom i bąkom, które roznoszą choroby. Muchy po prostu gubią się, gdy próbują usiąść na pasiastej skórze.","Każda zebra ma inny układ pasków, jak odcisk palca u człowieka."],
+["Po co pszczoły robią miód?","Pszczoły zbierają z kwiatów słodki nektar i w ulu zamieniają go w miód. To ich zapas jedzenia na zimę, gdy nie ma kwiatów. Latając od kwiatka do kwiatka, przenoszą pyłek i pomagają roślinom wydać owoce.","Jedna pszczoła przez całe swoje życie robi tylko około jednej dwunastej łyżeczki miodu."],
+["Jakie zwierzę jest największe na świecie?","To płetwal błękitny, wieloryb, który może mieć około 30 metrów długości. Jest cięższy od każdego dinozaura, jakiego znamy. A je głównie kryl, czyli malutkie skorupiaki wielkości twojego palca.","Serce płetwala waży mniej więcej tyle, co dwóch dorosłych ludzi."]
+]},
+{id:"cialo",t:"Moje ciało",col:"#c2255c",fact:"#ffe3ee",ink:"#fff",lead:"Czkawka, gęsia skórka, sen i bicie serca. Jak działa twój organizm.",
+art:`<rect width="400" height="220" rx="20" fill="#ffd6e4"/><path d="M200 196C110 140 70 100 70 66c0-30 24-50 52-50 34 0 56 26 78 52 22-26 44-52 78-52 28 0 52 20 52 50 0 34-40 74-130 130z" fill="#e03170"/><path d="M200 196C110 140 70 100 70 66c0-30 24-50 52-50 14 0 26 4 36 12-30 10-46 50-10 90 18 20 32 40 52 78z" fill="#b51f55"/><path d="M110 50c10-14 26-18 38-14" stroke="#ff9bbf" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M20 110h80l14-30 22 60 18-46 12 16h214" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`,
+q:[
+["Dlaczego ziewamy?","Naukowcy do końca tego nie wiedzą. Jedna z popularnych teorii mówi, że ziewanie chłodzi mózg, gdy się zmęczy albo znudzi. Głęboki wdech i rozciągnięcie szczęki pomagają nam też trochę się rozbudzić.","Ziewanie jest zaraźliwe. Wystarczy, że zobaczysz kogoś, kto ziewa, albo nawet o tym przeczytasz. Czy już ziewnąłeś?"],
+["Dlaczego musimy spać?","Gdy śpisz, twój mózg porządkuje wszystko, czego nauczyłeś się w ciągu dnia, i zapisuje to w pamięci. Ciało w tym czasie odpoczywa, naprawia się i rośnie. Bez snu trudno się skupić i łatwiej się złościć.","Dzieci w twoim wieku potrzebują od 9 do 12 godzin snu każdej nocy."],
+["Skąd się bierze czkawka?","Pod płucami mamy mięsień zwany przeponą, który pomaga oddychać. Czasem, na przykład gdy zjesz za szybko, przepona nagle się kurczy. Powietrze wpada gwałtownie do gardła, struny głosowe zamykają się z kliknięciem i słychać hyk.","Rekord świata w czkawce należy do mężczyzny, który miał ją bez przerwy przez około 68 lat."],
+["Po co nam brwi?","Brwi zatrzymują pot i krople deszczu, które spływają z czoła, żeby nie wpadały do oczu. Pomagają też pokazywać emocje: zdziwienie, złość czy smutek widać po brwiach z daleka.","Ludzie rozpoznają twarze trudniej, gdy na zdjęciu brakuje brwi, niż gdy brakuje oczu."],
+["Dlaczego dostajemy gęsiej skórki?","Przy każdym włosku na skórze jest maleńki mięsień. Gdy jest nam zimno albo się boimy, te mięśnie się kurczą i włoski stają dęba, a skóra robi się wypukła. Nasi dawni przodkowie byli bardziej owłosieni i dzięki temu futro stawało się grubsze i cieplejsze.","Kot, który się boi, robi to samo: jeży sierść, żeby wyglądać na większego."],
+["Dlaczego serce bije?","Serce to mięsień wielkości twojej pięści, który działa jak pompa. Przy każdym uderzeniu wypycha krew do całego ciała, a krew niesie tlen i jedzenie do każdej komórki. Serce pracuje bez przerwy, nawet gdy śpisz.","Serce dziecka w twoim wieku bije około 70 do 110 razy na minutę, czyli ponad 100 000 razy na dobę."],
+["Dlaczego trzeba myć zęby?","W buzi żyją bakterie, które uwielbiają cukier. Gdy go zjadają, wytwarzają kwas, a ten powoli robi dziury w zębach, czyli próchnicę. Mycie zębów usuwa bakterie i resztki jedzenia, zanim zdążą narobić szkód.","Myj zęby dwa razy dziennie przez dwie minuty. To mniej więcej tyle, co zaśpiewanie dwa razy piosenki Sto lat."],
+["Skąd się bierze strup?","Gdy się skaleczysz, we krwi uruchamiają się maleńkie płytki krwi. Zlepiają się w miejscu rany i robią korek, który zatrzymuje krwawienie. Korek wysycha i twardnieje, a pod nim rośnie nowa skóra. Dlatego nie zrywaj strupa, tylko poczekaj, aż sam odpadnie.","Skóra cały czas się odnawia. Co kilka tygodni masz na sobie prawie całkiem nową warstwę skóry."],
+["Dlaczego kręci się w głowie, gdy się kręcimy?","W uchu wewnętrznym są malutkie rurki wypełnione płynem. Gdy się kręcisz, płyn kręci się razem z tobą. Kiedy nagle staniesz, płyn jeszcze przez chwilę się porusza i mózg dostaje sygnał, że ciągle się obracasz.","Tancerze baletowi przy piruetach patrzą w jeden punkt i szybko obracają głowę. Dzięki temu mniej kręci im się w głowie."],
+["Ile kości ma człowiek?","Dorosły człowiek ma 206 kości. Niemowlę ma ich prawie 300, ale wiele z nich z wiekiem zrasta się ze sobą. Najdłuższa jest kość udowa, a najmniejsza to strzemiączko w uchu, mniejsze od ziarenka ryżu.","Ponad połowa wszystkich kości jest w dłoniach i stopach."]
+]},
+{id:"technika",t:"Jak to działa?",col:"#f0a202",fact:"#fff1cc",ink:"#241a00",lead:"Samoloty, magnesy, internet i lodówka. Co kryje się w środku.",
+art:`<rect width="400" height="220" rx="20" fill="#ffe08a"/><g transform="translate(110 120)"><g id="gear"><circle r="52" fill="#3d3a50"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="-11" y="-68" width="22" height="22" rx="4" fill="#3d3a50" transform="rotate(${a})"/>`).join('')}<circle r="18" fill="#ffe08a"/></g></g><g transform="translate(190 60) scale(.55)"><circle r="52" fill="#5b5874"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="-11" y="-68" width="22" height="22" rx="4" fill="#5b5874" transform="rotate(${a+22})"/>`).join('')}<circle r="18" fill="#ffe08a"/></g><g transform="translate(300 100)"><circle r="50" fill="#fff8d6"/><circle r="50" fill="none" stroke="#fff" stroke-width="10" opacity=".6"/><path d="M-14 46v-12c0-16-26-22-26-48a40 40 0 0 1 80 0c0 26-26 32-26 48v12" fill="#ffd84a"/><rect x="-18" y="48" width="36" height="28" rx="6" fill="#8a8798"/><path d="M-10 10l10 18 10-18" stroke="#c97b00" stroke-width="5" fill="none"/></g>`,
+q:[
+["Jak lata samolot?","Silniki pchają samolot do przodu bardzo szybko. Skrzydła mają specjalny kształt i są lekko pochylone, więc powietrze, które je opływa, jest kierowane w dół. W odpowiedzi skrzydła są pchane do góry. Ta siła nazywa się siłą nośną i jest większa niż ciężar samolotu.","Duży samolot pasażerski startuje, gdy rozpędzi się do około 250 kilometrów na godzinę."],
+["Skąd się bierze prąd w gniazdku?","Prąd powstaje w elektrowniach. Woda, wiatr albo gorąca para kręcą wielkie turbiny, a one obracają generatory, które wytwarzają prąd. Prąd robią też panele słoneczne. Potem płynie kablami do domów. Nigdy niczego nie wkładaj do gniazdka, bo prąd może być bardzo groźny.","Prąd płynie przez kable prawie tak szybko jak światło."],
+["Jak działa internet?","Internet to miliony komputerów na całym świecie połączonych ze sobą kablami i falami radiowymi. Gdy wysyłasz zdjęcie, zostaje ono pocięte na malutkie paczki danych, które pędzą różnymi drogami i składają się z powrotem u odbiorcy.","Prawie wszystkie dane między kontynentami płyną kablami ułożonymi na dnie oceanów."],
+["Jak działa magnes?","Każdy kawałek żelaza składa się z ogromnej liczby maleńkich magnesików. Zwykle są ustawione w różne strony. W magnesie wszystkie patrzą w tę samą stronę, więc ich siły się sumują. Magnes ma dwa bieguny: różne się przyciągają, a takie same odpychają.","Ziemia też jest wielkim magnesem. Dlatego igła kompasu zawsze wskazuje północ."],
+["Dlaczego statek z żelaza nie tonie?","Gdy statek wchodzi do wody, rozpycha ją na boki. Woda naciska na niego od spodu i wypycha go do góry. Statek jest w środku pusty, pełen powietrza, więc zanim się zanurzy, wypycha tyle wody, ile sam waży. Wtedy pływa.","Pierwszy wyjaśnił to grecki uczony Archimedes ponad 2000 lat temu, podobno siedząc w wannie."],
+["Jak działa lodówka?","W rurkach lodówki krąży specjalny płyn. Wewnątrz lodówki zamienia się w gaz i zabiera przy tym ciepło z jedzenia. Pompa przepycha go do rurek z tyłu, gdzie znów staje się płynem i oddaje ciepło do kuchni. Lodówka nie robi zimna, tylko wynosi ciepło na zewnątrz.","Dotknij ostrożnie ściany za lodówką. Jest ciepła, bo tam lodówka oddaje ciepło."],
+["Skąd telefon wie, gdzie jestem?","Wysoko nad Ziemią krąży ponad 30 satelitów nawigacji GPS. Każdy cały czas wysyła sygnał z dokładnym czasem. Telefon odbiera sygnały od kilku satelitów naraz i z różnicy w czasie wylicza, jak daleko jest od każdego. Z tego oblicza, gdzie jesteś.","Satelity mają w środku zegary atomowe, które spóźniają się o mniej niż sekundę przez tysiące lat."],
+["Dlaczego żarówka świeci?","W starej żarówce był cieniutki drucik. Prąd rozgrzewał go tak mocno, że świecił na biało, jak żarzący się węgielek. Dzisiejsze żarówki LED mają w środku specjalny materiał, który świeci, gdy płynie przez niego prąd, i prawie się nie nagrzewa.","Żarówka LED zużywa kilka razy mniej prądu niż dawna żarówka i świeci wiele lat."],
+["Jak powstaje echo?","Dźwięk to drgania powietrza, które rozchodzą się jak fale na wodzie. Gdy fala trafi na dużą twardą ścianę, na przykład skałę w górach, odbija się i wraca do ciebie. Słyszysz wtedy swój głos jeszcze raz, chwilę później.","Nietoperze i delfiny wysyłają dźwięki i słuchają echa, żeby w ciemności znaleźć drogę i jedzenie."],
+["Dlaczego jadąc na rowerze się nie przewracamy?","Gdy rower zaczyna się przechylać, ty lekko skręcasz kierownicą w tę samą stronę, nawet o tym nie myśląc. Koła wracają wtedy pod twoje ciało i rower się prostuje. Im szybciej jedziesz, tym łatwiej utrzymać równowagę.","Rozpędzony rower bez rowerzysty potrafi sam przejechać kawałek prosto, zanim się przewróci."]
+]},
+{id:"swiat",t:"Świat i dawne czasy",col:"#c4501b",fact:"#ffe5d8",ink:"#fff",lead:"Dinozaury, piramidy, pieniądze i języki. Skąd się to wszystko wzięło.",
+art:`<rect width="400" height="220" rx="20" fill="#ffcf9e"/><circle cx="320" cy="56" r="28" fill="#fff4c2"/><path d="M0 190q100-12 200 0t200 0v30H0z" fill="#e7a85d"/><path d="M60 192L150 70 240 192z" fill="#e0a34c"/><path d="M150 70l90 122h-40z" fill="#b8792f"/><path d="M200 192L265 106 330 192z" fill="#d89640"/><path d="M265 106l65 86h-28z" fill="#a96a25"/><g stroke="#c98a3c" stroke-width="2" opacity=".6"><path d="M96 144h108M80 166h140M118 116h64"/></g><g transform="translate(40 150)" fill="#2b8a3e"><rect x="-3" y="-40" width="6" height="42" rx="3" fill="#7a4d22"/><path d="M0-40c-20-6-30 2-34 10 12-6 24-6 34-10zM0-40c20-6 30 2 34 10-12-6-24-6-34-10zM0-42c-8-16-22-18-30-14 12 0 22 6 30 14zM0-42c8-16 22-18 30-14-12 0-22 6-30 14z"/></g>`,
+q:[
+["Skąd wiemy o dinozaurach?","Nikt nie widział żywego dinozaura, ale w skałach zachowały się ich skamieniałe kości, zęby, jaja, a nawet ślady łap. Naukowcy, którzy je badają, to paleontolodzy. Z kości składają szkielety i odczytują, jak duże były zwierzęta i co jadły.","Dinozaury wymarły około 66 milionów lat temu, po uderzeniu wielkiej planetoidy. Ale ptaki to ich żyjący potomkowie."],
+["Kto wymyślił pismo?","Jedno z pierwszych pism wymyślili Sumerowie, którzy mieszkali tam, gdzie dziś jest Irak. Ponad 5000 lat temu zaczęli rysować znaki patykiem na glinianych tabliczkach, żeby zapisywać, ile kto ma zboża i owiec. Mniej więcej w tym samym czasie Egipcjanie wymyślili hieroglify.","Nasze litery pochodzą od alfabetu łacińskiego, którego używali starożytni Rzymianie."],
+["Dlaczego ludzie mówią różnymi językami?","Dawno temu grupy ludzi rozeszły się po świecie i żyły daleko od siebie. Każda grupa zmieniała swój sposób mówienia po swojemu, wymyślała nowe słowa i z czasem powstały zupełnie różne języki. Języki zmieniają się cały czas, także dzisiaj.","Na świecie mówi się w około 7000 językach. Polski jest spokrewniony z czeskim, słowackim i ukraińskim."],
+["Skąd się wzięły pieniądze?","Na początku ludzie się wymieniali: worek zboża za kozę. To było niewygodne, więc zaczęto płacić muszelkami, solą albo kawałkami metalu. Około 2600 lat temu powstały pierwsze monety, a papierowe pieniądze wymyślono w Chinach.","Dziś większość pieniędzy to tylko liczby w komputerach banków, a nie monety i banknoty."],
+["Dlaczego ludzie mają różny kolor skóry?","Kolor skóry zależy od barwnika zwanego melaniną, który chroni przed mocnym słońcem. Przodkowie ludzi, którzy żyli tam, gdzie słońce świeci bardzo mocno, mieli więcej melaniny i ciemniejszą skórę. Tam, gdzie słońca jest mniej, skóra jaśniała. Poza tym wszyscy ludzie są do siebie bardzo podobni.","Wszyscy ludzie na Ziemi są spokrewnieni i mają wspólnych przodków z Afryki."],
+["Kto zbudował piramidy?","Piramidy w Egipcie zbudowali sami Egipcjanie około 4500 lat temu. Pracowały przy nich tysiące robotników, którzy dostawali za to jedzenie i zapłatę. Wielkie kamienne bloki ciągnęli na saniach i wciągali po rampach.","Wielka Piramida w Gizie składa się z ponad dwóch milionów kamiennych bloków."],
+["Dlaczego tydzień ma 7 dni?","Starożytni Babilończycy widzieli na niebie siedem ciał, które się przesuwały: Słońce, Księżyc i pięć planet. Do tego Księżyc zmienia fazę mniej więcej co 7 dni. Tak utrwalił się tydzień siedmiodniowy, a od nich przejęły go inne ludy.","Polskie nazwy dni coś znaczą: środa to środek tygodnia, czwartek dzień czwarty, a niedziela dzień, w którym się nie działa."],
+["Dlaczego Mikołaj przychodzi 6 grudnia?","Święty Mikołaj naprawdę żył około 1700 lat temu. Był biskupem w mieście Myra, w dzisiejszej Turcji. Pomagał biednym i po kryjomu dawał im prezenty. Szóstego grudnia wspomina się dzień jego śmierci, dlatego tego dnia dzieci dostają podarunki.","Według legendy Mikołaj wrzucił przez okno sakiewki ze złotem, które wpadły do suszących się skarpet. Stąd zwyczaj wieszania skarpet."],
+["Ilu ludzi żyje na Ziemi?","Na Ziemi żyje dziś ponad 8 miliardów ludzi. W Polsce mieszka około 37 milionów osób. Najwięcej ludzi żyje w Indiach i w Chinach, w każdym z tych krajów ponad miliard.","Gdybyś liczył do miliarda, mówiąc jedną liczbę na sekundę bez przerwy, zajęłoby ci to ponad 30 lat."],
+["Skąd się wzięła nazwa Polska?","Nazwa pochodzi od plemienia Polan, które ponad 1000 lat temu mieszkało w okolicach Gniezna i Poznania. Polanie to ludzie z pól, czyli żyjący na otwartej przestrzeni, gdzie uprawiano ziemię. Ich władca Mieszko I zjednoczył okoliczne plemiona.","Pierwszą stolicą Polski było Gniezno. Potem stolicą był Kraków, a dopiero później Warszawa."]
+]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let k=0;
+C.forEach(c=>c.q.forEach(q=>q.no=++k));
+// stars on cover
+{let s=7,g=document.getElementById('stars'),h='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<40;i++){h+=`<circle class="tw" style="animation-delay:${(r()*3).toFixed(2)}s" cx="${(r()*400).toFixed(1)}" cy="${(r()*260).toFixed(1)}" r="${(0.8+r()*1.8).toFixed(1)}" opacity="${(.5+r()*.5).toFixed(2)}"/>`}h+=`<use href="#st" x="340" y="200" fill="#ffd84a"/><use href="#st" x="40" y="180" fill="#fff"/>`;g.innerHTML=h}
+document.getElementById('chips').innerHTML=C.map(c=>`<a class="chip" href="#${c.id}" style="background:${c.col};color:${c.ink}">${c.t}</a>`).join('');
+document.getElementById('toc').innerHTML=C.map((c,i)=>`<li><i style="background:${c.col}"></i><a href="#${c.id}">${i+1}. ${c.t}</a><small>pytania ${c.q[0].no}–${c.q[c.q.length-1].no}</small></li>`).join('')+`<li><i style="background:var(--soft)"></i><span style="flex:1">Moje własne pytania</span><small>na końcu</small></li>`;
+document.getElementById('book').innerHTML=C.map((c,i)=>`<section class="chapter band" id="${c.id}"><div class="wrap">
+<div class="ch-head band" style="background:${c.col};color:${c.ink};border-radius:28px;margin-bottom:26px"><div class="wrap"><div><div class="num">Rozdział ${i+1}</div><h2>${c.t}</h2><p>${c.lead}</p></div><svg viewBox="0 0 400 220" aria-hidden="true">${c.art}</svg></div></div>
+<div class="qs">${c.q.map(q=>`<article class="qa" id="p${q.no}" data-s="${esc((q[0]+' '+q[1]+' '+q[2]).toLowerCase())}" style="border-color:color-mix(in srgb,${c.col} 30%,var(--line))"><h3><span class="n" style="background:${c.col};color:${c.ink}">${q.no}</span><span>${q[0]}</span></h3><p>${q[1]}</p><div class="fact" style="background:${c.fact};color:#1b1d2a"><b style="color:${c.id==='technika'?'#8a5a00':c.col}">Ciekawostka</b>${q[2]}</div></article>`).join('')}</div>
+</div></section>`).join('');
+const inp=document.getElementById('q'),cnt=document.getElementById('count'),em=document.getElementById('empty');
+const all=[...document.querySelectorAll('.qa')];
+const filter=()=>{const v=inp.value.trim().toLowerCase();let n=0;
+all.forEach(a=>{const ok=!v||a.dataset.s.includes(v);a.style.display=ok?'':'none';if(ok)n++});
+document.querySelectorAll('.chapter').forEach(s=>{s.style.display=[...s.querySelectorAll('.qa')].some(a=>a.style.display!=='none')?'':'none'});
+em.style.display=n?'none':'block';cnt.textContent=v?`Znaleziono pytań: ${n}`:''};
+inp.addEventListener('input',filter);
+document.getElementById('rand').addEventListener('click',()=>{inp.value='';filter();const a=all[Math.floor(Math.random()*all.length)];all.forEach(x=>x.classList.remove('hl'));a.classList.add('hl');a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+}
+</script>
+</body>
+</html>
